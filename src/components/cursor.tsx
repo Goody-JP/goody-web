@@ -33,8 +33,17 @@ export function Cursor() {
     const tick = () => {
       rx += (dx - rx) * 0.18;
       ry += (dy - ry) * 0.18;
+      // Magnetic pull: the cursor ring grows up to ~1.7× as it approaches the
+      // viewport center (where the orb sits), giving haptic-feel feedback that
+      // the WebGL canvas is the focus of attention.
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight / 2;
+      const dist = Math.hypot(rx - cx, ry - cy);
+      const norm = Math.min(1, dist / 360);
+      const mag = 1 - norm; // 1 at center, 0 far away
+      const scale = 1 + mag * 0.65;
       dot.style.transform = `translate3d(${dx}px, ${dy}px, 0) translate(-50%, -50%)`;
-      ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%)`;
+      ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%) scale(${scale.toFixed(3)})`;
       raf = requestAnimationFrame(tick);
     };
 

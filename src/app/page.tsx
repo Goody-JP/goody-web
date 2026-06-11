@@ -2,6 +2,8 @@ import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { Hud } from "@/components/hud";
 import { WorldSpiral } from "@/components/world-spiral";
+import { PageSplit } from "@/components/page-split";
+import { CtaPanel } from "@/components/cta-panel";
 
 const SPIRAL_SECTIONS = [
   { label: "INTRO" },
@@ -21,12 +23,19 @@ export default function Home() {
       <Hud
         sections={SPIRAL_SECTIONS}
         contextLabel="GOODY / WORLD-01"
-        scrollHint="SCROLL TO DESCEND HELIX"
+        scrollHint="SCROLL DOWN"
       />
       <WorldSpiral />
 
-      {/* Scroll spacer — provides scroll height for the camera to descend the helix */}
-      <main className="relative" aria-hidden>
+      {/* Horizontal page-split overlay at scroll progress ~25–40% */}
+      <PageSplit />
+
+      {/* Final CTA panel at scroll progress 95→100% */}
+      <CtaPanel />
+
+      {/* Scroll spacer — provides scroll height for the camera to descend the helix.
+          pointer-events-none so clicks fall through to the WebGL canvas behind it. */}
+      <main className="relative pointer-events-none" aria-hidden>
         <div className="h-[800vh]" />
       </main>
 
